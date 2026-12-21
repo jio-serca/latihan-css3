@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>grid | templates</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background-color: #ddd;
+      }
+      .container {
+        width: 80%;
+        margin: 50px auto;
+        display: grid;
+        grid-template-rows:
+          [baris1-mulai] 50px
+          [baris1-akhir baris1-akhir] 50px
+          [baris2-akhir];
+        grid-template-columns: 1fr 2fr 3fr;
+        grid-template-areas:
+          "header header header"
+          "footer footer footer";
+      }
+      .item {
+        background-color: rgb(138, 209, 254);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 100px;
+        box-sizing: border-box;
+      }
+      /* .item:nth-child(even) {
+        background-color: rgb(255, 142, 142);
+      } */
+      .header {
+        background-color: lightblue;
+        grid-area: header;
+      }
+      .sidebar {
+        background-color: rgb(255, 255, 188);
+        grid-area: sidebar;
+      }
+      .content {
+        background-color: rgb(177, 255, 177);
+        grid-area: content;
+      }
+      .footer {
+        background-color: rgb(57, 57, 57);
+        grid-area: footer;
+      }
+      /* css breakpoint */
+      @media screen and (min-width: 576px) {
+        .container {
+          grid-template-areas:
+            "header header header"
+            "content content content"
+            "sidebar sidebar sidebar"
+            "footer footer footer";
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <!-- <div class="item header">header</div>
+      <div class="item sidebar">sidebar</div>
+      <div class="item content">content</div>
+      <div class="item footer">footer</div> -->
+      <div class="item">1</div>
+      <div class="item">2</div>
+      <div class="item">3</div>
+      <div class="item">4</div>
+      <div class="item">5</div>
+      <div class="item">6</div>
+    </div>
+  </body>
+</html>
